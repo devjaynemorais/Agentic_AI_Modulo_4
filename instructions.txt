@@ -1,0 +1,182 @@
+A empresa de papel Beaver's Choice precisa da sua ajuda!
+Introdução
+Bem-vindo(a)! Imagine-se como um(a) consultor(a) experiente e confiável, especializado(a) na criação de fluxos de trabalho inteligentes, eficientes e poderosos baseados em agentes. Empresas contam com você para resolver seus complexos desafios operacionais com soluções de ponta. Seu cliente mais recente, a Beaver's Choice Paper Company, precisa urgentemente da sua expertise para revolucionar seu sistema de gestão de estoque e cotação. Sua missão? Desenvolver um sistema multiagente que otimize suas operações, permitindo a geração rápida de orçamentos, o rastreamento preciso do estoque e, em última análise, o aumento das vendas.
+
+O Desafio
+A Beaver's Choice Paper Company está com dificuldades para gerenciar seu estoque de papel, responder prontamente às solicitações dos clientes e gerar orçamentos competitivos. A empresa está sobrecarregada e perdendo vendas potenciais devido a ineficiências. Seu desafio é projetar e implementar uma solução multiagente, com no máximo cinco agentes, capaz de lidar com consultas, verificar o status do estoque, fornecer orçamentos precisos e concluir transações de forma integrada. Sua solução deve garantir agilidade, precisão e confiabilidade no gerenciamento de solicitações e na manutenção de níveis ideais de estoque.
+
+Componentes Essenciais do Sistema Multiagente
+Neste projeto, você deve garantir que as necessidades da Beaver's Choice Paper Company sejam atendidas por meio da implementação de um sistema multiagente. Para manter a simplicidade e a eficácia, o sistema deve envolver no máximo cinco agentes. Sua solução lidará estritamente com entradas e saídas baseadas em texto, e você verificará seu desempenho usando um conjunto de solicitações de exemplo fornecido. Comece seu projeto criando um diagrama que descreva claramente o fluxo de trabalho pretendido. Você pode escolher entre três frameworks Python para a implementação dos seus agentes: smolagents, pydantic-ai, ou npcsh. Seu programa completo deve conter agentes que possam:
+
+Responda a perguntas sobre o estoque atual e gerencie a reposição de suprimentos quando necessário, demonstrando a capacidade de seus agentes de usar as informações do banco de dados de forma eficaz e de tomar decisões de compra.
+Forneça orçamentos precisos e inteligentes para clientes potenciais, considerando dados históricos de orçamentos e estratégias de precificação.
+Finalize transações de vendas de forma eficiente, com base no estoque disponível e nos prazos de entrega.
+Sua inscrição deve incluir:
+
+O diagrama de fluxo de trabalho (um arquivo de imagem)
+Seu código-fonte (apenas um arquivo Python deve ser enviado)
+Um documento detalhado que explica minuciosamente o sistema que você construiu e descreve como você garantiu que ele atendesse a todos os requisitos especificados.
+Você utilizará o conhecimento que adquiriu sobre sistemas multiagentes, juntamente com suas habilidades em programação Python, gerenciamento de banco de dados ( sqlite3), e uma estrutura de orquestração de agentes de sua escolha para executar este projeto.
+
+Resumo do projeto
+Este empolgante projeto de 6 horas está dividido em etapas principais:
+
+Diagramação e Planejamento : Crie um diagrama de fluxo detalhado que descreva seu sistema multiagente.
+Implementação : Desenvolva seu sistema multiagente usando Python e a estrutura de agentes de sua escolha.
+Testes e depuração : Teste minuciosamente seus agentes usando as entradas de amostra fornecidas para garantir um desempenho robusto.
+Documentação : Elabore um relatório completo explicando seu sistema, suas decisões de projeto e como sua solução atende aos requisitos do projeto.
+Pronto para revolucionar a gestão de estoque e orçamentos da Beaver's Choice Paper Company? Vamos começar!
+
+Instruções do Projeto
+Etapa 1: Elabore o fluxo de trabalho do seu agente
+Comece elaborando um diagrama que ilustre as interações e os fluxos de dados entre os agentes em seu sistema multiagente. Seu diagrama deve demonstrar a sequência de operações para lidar com consultas de clientes, gerenciamento de estoque, geração de orçamentos e processamento de pedidos. Alguns agentes recomendados para o seu sistema multiagente são os seguintes:
+
+Um agente orquestrador para lidar com consultas de clientes e delegar tarefas a diferentes agentes.
+Responder com precisão às consultas sobre o estoque, incluindo a decisão de quando reabastecer os suprimentos.
+Gere orçamentos de forma eficiente, aplicando descontos por volume de forma estratégica para impulsionar as vendas.
+Finalizar transações de venda, considerando os níveis de estoque e os prazos de entrega.
+Esses agentes também devem ter acesso a ferramentas que lhes permitam interagir com o banco de dados do sistema e com o mundo externo. Algumas ferramentas recomendadas que podem ajudar a aprimorar seu sistema são:
+
+Uma ferramenta que verifica o estoque de diferentes tipos de papel.
+Uma ferramenta que obtém o histórico de orçamentos relacionados à solicitação de um cliente.
+Uma ferramenta que verifica o prazo de entrega de um item pelo fornecedor.
+Uma ferramenta que processa pedidos atualizando o banco de dados do sistema.
+Uma ferramenta que verifica o saldo de caixa atual da empresa.
+Uma ferramenta que gera relatórios financeiros e de estoque globais.
+Observe que estas recomendações para agentes e ferramentas são apenas sugestões. Você pode querer projetar a arquitetura do seu sistema multiagente de forma diferente. Para entender melhor o contexto deste projeto, talvez seja interessante pesquisar sobre gestão de estoque e vendas em empresas que comercializam produtos físicos.
+
+Conte seus agentes com cuidado. O número total de agentes (Orquestrador + todos os agentes Operários especializados) pode ser de no máximo cinco.
+
+Você pode usar ferramentas de diagramação como o Diagrams.net.(abre em uma nova aba)ou Sereia(abre em uma nova aba)para criar seus diagramas.
+
+Passo 2: Analise o código inicial
+Examine cuidadosamente o código inicial fornecido ( project_starter.py) em seu espaço de trabalho. Este código inclui funcionalidades essenciais, tais como:
+
+Inicializando e gerenciando um banco de dados SQLite
+Gerenciar os níveis de estoque de inventário
+Geração e acompanhamento de transações financeiras
+Funções de utilidade para estimar datas de entrega de fornecedores e saldo de caixa atual
+Na parte inferior do arquivo project_starter.py, você encontrará um código de exemplo fornecido para ajudá-lo a avaliar a implementação do seu agente. Você pode usar esse código de exemplo para testar e aprimorar seu sistema de forma eficaz.
+
+Dedique pelo menos 30 minutos à revisão do arquivo inicial. Escreva breves descrições para cada função fornecida, garantindo que você compreenda completamente seu propósito e uso dentro do seu sistema. Seu sistema multiagente deve utilizar todas as funções auxiliares fornecidas no código inicial. Ao atualizar o rascunho da sua ferramenta, certifique-se de que as funções `get_all_inventory`, `get_cash_balance` e `generate_financial_report` estejam atribuídas a um agente, mesmo que sejam usadas apenas para relatórios internos ou verificações de integridade antes do processamento de grandes pedidos.
+
+Após concluir sua revisão, volte ao rascunho do fluxo do agente da Etapa 1. Atualize as ferramentas que você descreveu inicialmente, substituindo as ferramentas hipotéticas por ferramentas definidas usando as funções auxiliares fornecidas no código inicial, com base em sua nova compreensão.
+
+Etapa 3: Selecione sua estrutura de agentes
+Decida qual estrutura de orquestração de agentes você usará para este projeto. Suas opções incluem:
+
+smolagentsLink para a documentação(abre em uma nova aba)
+pydantic-aiLink para a documentação(abre em uma nova aba)
+npcshLink para a documentação(abre em uma nova aba)
+Certifique-se de que se sente confortável com a estrutura escolhida e que ela esteja bem alinhada com os requisitos e as interações pretendidas com os agentes.
+
+Etapa 4: Implemente seu sistema
+Utilizando a estrutura que você selecionou, implemente os agentes com base no fluxo atualizado que você refinou na Etapa 2. Certifique-se de que seu sistema siga o diagrama de fluxo de trabalho do agente que você elaborou na Etapa 1. Sinta-se à vontade para atualizar o diagrama com base em mudanças na sua abordagem, caso surjam problemas durante a implementação.
+
+Você pode começar criando diferentes agentes que executam cada uma dessas tarefas e um agente de orquestração que orquestra o fluxo de controle e dados entre os diferentes agentes. Use as funções auxiliares fornecidas no arquivo inicial para auxiliar na definição de ferramentas para os diferentes agentes de trabalho. Além disso, consulte a rubrica do projeto para compreender completamente os requisitos e critérios para a conclusão bem-sucedida do seu sistema.
+
+Etapa 5: Teste e avalie sua implementação
+Teste seu sistema multiagente minuciosamente usando o conjunto de dados fornecido ( quote_requests_sample.csv). Certifique-se de:
+
+Seus agentes lidam corretamente com diversas consultas e pedidos de clientes.
+Os pedidos são atendidos de forma eficaz para otimizar o uso do estoque e a lucratividade.
+O agente de cotação oferece consistentemente preços competitivos e atrativos.
+Seus agentes conseguem reconhecer restrições impossíveis. Para ser aprovado neste projeto, seu sistema deve atender com sucesso a pelo menos três pedidos, mas também DEVE rejeitar ou deixar pelo menos um pedido sem ser atendido (por exemplo, devido a estoque insuficiente ou prazos de entrega impossíveis do fornecedor), fornecendo uma justificativa clara ao cliente.
+Consulte a rubrica do projeto no final desta etapa para avaliar os resultados documentados no test_results.csvarquivo.
+
+Etapa 6: Refletir e Documentar
+Após avaliar seu sistema, prepare um relatório claro e conciso detalhando:
+
+Uma explicação completa do seu sistema multiagente.
+Resultados da avaliação ( test_results.csv  gerados pelo código de avaliação) destacando pontos fortes e áreas de melhoria.
+Pelo menos duas sugestões distintas para melhorias adicionais ao sistema.
+Sua versão final deve incluir:
+
+Seu diagrama de fluxo de agentes atualizado
+Seu roteiro de implementação concluído
+Seu relatório reflexivo com avaliações
+Antes de submeter o projeto, certifique-se de consultar a rubrica para compreender os requisitos de cada etapa. Sua submissão será avaliada de acordo com a rubrica do projeto.
+
+
+Instruções de configuração local
+Instalar dependências
+Certifique-se de ter o Python 3.8 ou superior instalado.
+
+Você pode instalar todos os pacotes necessários usando o arquivo requirements.txt fornecido:
+
+pip install -r requirements.txt
+
+Se você estiver usando o smolagents, instale-o separadamente:
+
+pip install smolagents
+
+Para outras opções como pydantic-ai ou npcsh[lite], consulte a documentação delas.
+
+Criar arquivo .env
+Adicione sua chave de API compatível com OpenAI:
+
+UDACITY_OPENAI_API_KEY=your_openai_key_here
+
+Este projeto utiliza um proxy personalizado compatível com OpenAI, hospedado em https://openai.vocareum.com/v1(abre em uma nova aba).
+
+Use esta rubrica do projeto para entender e avaliar os critérios do projeto.
+
+Diagrama de fluxo de trabalho do agente
+Critérios	Requisitos de Envio
+Ilustre a arquitetura do sistema multiagente, incluindo as responsabilidades dos agentes e a orquestração.
+
+O diagrama de fluxo de trabalho inclui todos os agentes do sistema multiagente (máximo de cinco agentes, conforme restrições do projeto).
+Cada agente possui responsabilidades explicitamente definidas que não se sobrepõem às de outros sistemas.
+A lógica de orquestração e o fluxo de dados entre os agentes são claros.
+Ilustre as interações entre os agentes e suas ferramentas, especificando a finalidade de cada ferramenta.
+
+O diagrama de fluxo de trabalho descreve as ferramentas associadas a agentes específicos.
+Para cada ferramenta representada, seu propósito e a(s) função(ões) auxiliar(es) específica(s) do código inicial que ela pretende usar são especificadas no diagrama.
+O diagrama mostra as interações (por exemplo, entrada/saída de dados) entre os agentes e suas respectivas ferramentas.
+Implementação de Sistema Multiagente
+Critérios	Requisitos de Envio
+Implemente o sistema multiagente com funções distintas de orquestrador e agente trabalhador, conforme o diagrama.
+
+A arquitetura do sistema multiagente implementada (agentes e suas funções principais) corresponde ao diagrama de fluxo de trabalho do agente apresentado.
+O sistema inclui um agente orquestrador que gerencia a delegação de tarefas para outros agentes.
+O sistema implementa agentes de trabalho distintos (ou funcionalidades claramente separadas dentro dos agentes) para diferentes tarefas, tais como:
+ Gestão de inventário (ex.: verificação de estoque, avaliação das necessidades de reposição)
+Elaboração de orçamentos (por exemplo, geração de preços, consideração de descontos)
+Finalização de vendas (ex.: processamento de pedidos, atualização do banco de dados).
+O aluno seleciona e utiliza uma das estruturas de orquestração de agentes recomendadas (smolagents, pydantic-ai ou npcsh) para a implementação.
+Implemente ferramentas para agentes usando as funções auxiliares fornecidas, garantindo que todas as funções necessárias sejam utilizadas.
+
+As ferramentas para diferentes agentes são definidas no código de acordo com as convenções da estrutura de orquestração de agentes selecionada.
+Todas as seguintes funções auxiliares do código inicial são usadas em pelo menos uma definição de ferramenta dentro do sistema implementado: create_transaction, get_all_inventory, get_stock_level, get_supplier_delivery_date, get_cash_balance, generate_financial_report, search_quote_history.
+Avaliação e reflexão
+Critérios	Requisitos de Envio
+Avalie o sistema multiagente utilizando o conjunto de dados fornecido e documente os resultados.
+
+O sistema multiagente é avaliado usando o conjunto completo de solicitações fornecidas em quote_requests_sample.csv e os resultados da avaliação são submetidos em test_results.csv.
+O arquivo test_results.csv (ou saída documentada equivalente) demonstra que:
+Pelo menos três solicitações resultam em uma alteração no saldo de caixa.
+Pelo menos três pedidos de orçamento foram atendidos com sucesso.
+Nem todos os pedidos da tabela quote_requests_sample.csv são atendidos, sendo apresentadas ou implícitas as razões para os pedidos não atendidos (por exemplo, estoque insuficiente).
+Reflita sobre a arquitetura, implementação e avaliação de desempenho do sistema multiagente.
+
+O relatório de reflexão:
+
+Este relatório contém uma explicação do diagrama de fluxo de trabalho dos agentes, detalhando as funções de cada agente e o processo de tomada de decisão que levou à arquitetura escolhida. O aluno pode consultar o arquivo do diagrama, mas a explicação deve estar presente neste relatório.
+Discute os resultados da avaliação do arquivo test_results.csv, identificando os pontos fortes específicos do sistema implementado. O aluno pode consultar o arquivo test_results.csv, mas a discussão deve estar contida neste relatório de texto.
+Inclui pelo menos duas sugestões distintas para melhorias adicionais ao sistema, com base nas áreas de melhoria identificadas ou em novos recursos potenciais.
+Melhores práticas do setor
+Critérios	Requisitos de Envio
+Fornecer resultados transparentes e explicáveis ​​para interações com clientes.
+
+Os resultados gerados pelo sistema (por exemplo, orçamentos, respostas a consultas) para o "cliente" contêm todas as informações diretamente relevantes para a solicitação do cliente.
+Os resultados fornecidos ao "cliente" incluem uma justificativa para as principais decisões ou conclusões, quando apropriado (por exemplo, por que um orçamento tem um determinado preço se forem aplicados descontos, por que um pedido não pode ser atendido).
+Os relatórios apresentados ao cliente não revelam informações internas confidenciais da empresa (por exemplo, margens de lucro exatas, mensagens de erro do sistema interno) ou qualquer informação de identificação pessoal (PII) além do essencial para a transação.
+Escreva um código legível, bem comentado e modular.
+
+Os nomes de variáveis ​​e funções no código Python são descritivos e seguem consistentemente uma convenção de nomenclatura discernível (por exemplo, snake_case para funções e variáveis, PascalCase para classes, quando aplicável).
+O código consiste em comentários e docstrings em locais apropriados.
+A lógica do código foi suficientemente decomposta em módulos individuais.
+Sugestões para Destacar Seu Projeto
+Crie um agente de atendimento ao cliente que utilize o contexto do cliente a partir das solicitações de exemplo para negociar com o sistema multiagente da equipe.
+Desenvolva uma animação de terminal que utilize as informações geradas por diversos agentes do sistema multiagente para mostrar ao cliente como sua solicitação está sendo processada.
+Adicione um agente consultor de negócios que analise todas as transações gerenciadas pelo sistema multiagente e recomende proativamente mudanças nas operações comerciais para melhorar sua eficiência e receita.
