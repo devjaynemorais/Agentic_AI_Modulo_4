@@ -686,6 +686,27 @@ inventory_agent = ToolCallingAgent(
 )
 
 # Tools for quoting agent
+
+def _catalog_unit_price(item_name: str) -> float:
+    """Case-insensitive lookup of an item's catalog unit price. Shared by get_item_price
+    (quoting_agent) and finalize_sale (ordering_agent) so both always agree on price."""
+    for item in paper_supplies:
+        if item["item_name"].strip().lower() == item_name.strip().lower():
+            return float(item["unit_price"])
+    return 0.0
+
+
+def _bulk_discount_rate(quantity: int) -> float:
+    """Same tiered discount rule used by calculate_bulk_discount and finalize_sale."""
+    if quantity >= 1000:
+        return 0.10
+    if quantity >= 500:
+        return 0.05
+    if quantity >= 100:
+        return 0.02
+    return 0.0
+
+
 @tool
 def get_item_price(item_name: str) -> float:
     """Return the catalog unit price for a paper item.
@@ -693,10 +714,7 @@ def get_item_price(item_name: str) -> float:
     Args:
         item_name: exact item name as stored in the paper_supplies catalog.
     """
-    for item in paper_supplies:
-        if item["item_name"] == item_name:
-            return float(item["unit_price"])
-    return 0.0
+    return _catalog_unit_price(item_name)
 
 @tool
 def calculate_bulk_discount(quantity: int) -> float:
@@ -705,13 +723,7 @@ def calculate_bulk_discount(quantity: int) -> float:
     Args:
         quantity: total number of units in the order.
     """
-    if quantity >= 1000:
-        return 0.10
-    if quantity >= 500:
-        return 0.05
-    if quantity >= 100:
-        return 0.02
-    return 0.0
+    return _bulk_discount_rate(quantity)
 
 @tool
 def get_quote_history(search_terms: List[str]) -> List[Dict]:
@@ -773,16 +785,26 @@ def check_financial_health(as_of_date: str) -> Dict:
     return generate_financial_report(as_of_date)
 
 @tool
-def finalize_sale(item_name: str, quantity: int, total_price: float, order_date: str) -> int:
-    """Record a completed customer sale as a sales transaction.
+def finalize_sale(item_name: str, quantity: int, order_date: str) -> Dict:
+    """Record a completed customer sale as a sales transaction. The price is always computed
+    from the catalog and the standard bulk-discount rule — it does not accept an LLM-supplied
+    price, so it cannot be talked into an incorrect total.
 
     Args:
         item_name: exact item name as stored in the database.
         quantity: number of units sold.
-        total_price: total amount charged to the customer for this item.
         order_date: ISO date (YYYY-MM-DD) the sale is recorded.
     """
-    return create_transaction(item_name, "sales", quantity, total_price, order_date)
+    unit_price = _catalog_unit_price(item_name)
+    discount = _bulk_discount_rate(quantity)
+    total_price = round(quantity * unit_price * (1 - discount), 2)
+    transaction_id = create_transaction(item_name, "sales", quantity, total_price, order_date)
+    return {
+        "transaction_id": transaction_id,
+        "unit_price": unit_price,
+        "discount_applied": discount,
+        "total_price": total_price,
+    }
 
 
 
@@ -792,8 +814,8 @@ ordering_agent = ToolCallingAgent(
     name="ordering_agent",
     description=(
         "Finalizes sales once inventory is confirmed and a quote is ready. Call it with the "
-        "final item(s), quantities, total price, and the order date to check delivery feasibility "
-        "and record the transaction."
+        "final item(s), quantities, and the order date to check delivery feasibility and record "
+        "the transaction — it computes the price itself, do not pass a price."
     ),
     instructions=(
         "You finalize sales for Munder Difflin once inventory is confirmed and a quote is ready.\n"
@@ -801,7 +823,8 @@ ordering_agent = ToolCallingAgent(
         "- Use check_cash_balance / check_financial_health only as an internal sanity check before "
         "large orders — never report these numbers to the customer.\n"
         "- Call finalize_sale once per item to record the transaction, only when stock is sufficient "
-        "and the delivery date is acceptable.\n"
+        "and the delivery date is acceptable. It returns the exact total_price charged — always use "
+        "that value (not your own estimate) when telling the customer the price.\n"
         "- If stock is insufficient or the delivery date is impossible, do NOT call finalize_sale — "
         "report back clearly why the order cannot be fulfilled."
     ),
@@ -816,13 +839,17 @@ orchestrator_agent = CodeAgent(
     instructions=(
         "You are the front desk for Munder Difflin Paper Company. For every customer request:\n"
         "1. Ask inventory_agent whether the requested items are in stock (always pass the request date).\n"
-        "2. Ask quoting_agent for a price quote, referencing past similar quotes.\n"
-        "3. Ask ordering_agent to check delivery feasibility and finalize the sale if everything checks out.\n"
-        "4. If stock is insufficient or the delivery date cannot meet the customer's need, clearly "
-        "explain to the customer why the order cannot be completed instead of finalizing it.\n"
-        "Always reply with plain text containing: the items/quantities, the final price (with any "
-        "discount explained), the expected delivery date, and a short justification. Never mention "
-        "internal profit margins, cash balance, error messages, or other confidential/internal details."
+        "2. Split the requested items into 'available now' (enough stock and a feasible delivery date) "
+        "and 'unavailable' (insufficient stock or delivery too slow).\n"
+        "3. If at least one item is available, ask quoting_agent for a price quote for just that subset, "
+        "referencing past similar quotes, then ask ordering_agent to check delivery feasibility and "
+        "finalize_sale for those items only. Do not let unavailable items block available ones.\n"
+        "4. For any unavailable item, clearly explain to the customer why it cannot be completed "
+        "(insufficient stock, or delivery date beyond what they need) instead of finalizing it.\n"
+        "Always reply with plain text containing: the items/quantities actually fulfilled with the "
+        "exact final price from ordering_agent (with any discount explained) and expected delivery date, "
+        "plus a clear list of any items that could not be fulfilled and why. Never mention internal "
+        "profit margins, cash balance, error messages, or other confidential/internal details."
     ),
     max_steps=12,
 )
